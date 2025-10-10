@@ -11,6 +11,7 @@ import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Component;
 
 import com.office.library.book.BookVo;
+import com.office.library.book.HopeBookVo;
 import com.office.library.book.RentalBookVo;
 
 @Component
@@ -271,4 +272,68 @@ public class BookDao {
 		return rentalBookVos;
 	}
 
+	public int insertHopeBook(HopeBookVo hopeBookVo) {
+	System.out.println("[BookDao] insertHopeBook()");
+		
+		String sql =  "INSERT INTO tbl_hope_book(u_m_no, hb_name, hb_author, hb_publisher, "
+					+ "hb_publish_year, hb_reg_date, hb_mod_date, hb_result_last_date) "
+					+ "VALUES(?, ?, ?, ?, ?, NOW(), NOW(), NOW())";
+		
+		int result = -1;
+		
+		try {
+			
+			result = jdbcTemplate.update(sql, 
+											hopeBookVo.getU_m_no(), 
+											hopeBookVo.getHb_name(), 
+											hopeBookVo.getHb_author(), 
+											hopeBookVo.getHb_publisher(), 
+											hopeBookVo.getHb_publish_year());
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		return result;
+	}
+
+	public List<HopeBookVo> selectRequestHopeBooks(int u_m_no) {
+	System.out.println("[BookDao] insertHopeBook()");
+	
+	String sql = "SELECT * FROM tbl_hope_book WHERE u_m_no = ?";
+	
+	List<HopeBookVo> hopeBookVos = null;
+	
+	try {
+		
+		hopeBookVos = jdbcTemplate.query(sql, new RowMapper<HopeBookVo>() {
+
+			@Override
+			public HopeBookVo mapRow(ResultSet rs, int rowNum) throws SQLException {
+				
+				HopeBookVo hopeBookVo = new HopeBookVo();
+				
+				hopeBookVo.setHb_no(rs.getInt("hb_no"));
+				hopeBookVo.setU_m_no(rs.getInt("u_m_no"));
+				hopeBookVo.setHb_name(rs.getString("hb_name"));
+				hopeBookVo.setHb_author(rs.getString("hb_author"));
+				hopeBookVo.setHb_publisher(rs.getString("hb_publisher"));
+				hopeBookVo.setHb_publish_year(rs.getString("hb_publish_year"));
+				hopeBookVo.setHb_reg_date(rs.getString("hb_reg_date"));
+				hopeBookVo.setHb_mod_date(rs.getString("hb_mod_date"));
+				hopeBookVo.setHb_result(rs.getInt("hb_result"));
+				hopeBookVo.setHb_result_last_date(rs.getString("hb_result_last_date"));
+				
+				return hopeBookVo;
+				
+			}
+			
+		}, u_m_no);
+		
+	} catch (Exception e) {
+		e.printStackTrace();
+		
+	}
+	
+	return hopeBookVos;
+	
+}
 }

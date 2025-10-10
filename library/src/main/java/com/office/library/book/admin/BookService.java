@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.office.library.book.BookVo;
+import com.office.library.book.HopeBookVo;
 import com.office.library.book.RentalBookVo;
 
 @Service
@@ -90,6 +91,44 @@ public class BookService {
 			result = bookDao.updateBook(b_no);
 			
 		return result;
+	}
+
+	public List<HopeBookVo> getHopeBooks() {
+		System.out.println("[BookService] getHopeBooks()");
+		
+		return bookDao.selectHopeBooks();
+	}
+
+	public int registerHopeBookConfirm(BookVo bookVo, int hb_no) {
+		System.out.println("[BookService] registerHopeBookConfirm()");
+		
+		boolean isISBN = bookDao.isISBN(bookVo.getB_isbn());
+		
+		if (!isISBN) {
+			int result = bookDao.insertBook(bookVo);//도서정보마스트에 입력
+			
+			if (result > 0) {
+				
+				bookDao.updateHopeBookResult(hb_no); //도서요청 마스트에 업데이트
+				
+				return BOOK_REGISTER_SUCCESS;
+				
+			} else {
+				return BOOK_REGISTER_FAIL;
+				
+			}
+			
+		} else {
+			return BOOK_ISBN_ALREADY_EXIST;
+			
+		}
+		
+	}
+
+	public List<BookVo> getAllBooks() {
+	System.out.println("[BookService] getAllBooks()");
+		
+		return bookDao.selectAllBooks();
 	}
 
 
