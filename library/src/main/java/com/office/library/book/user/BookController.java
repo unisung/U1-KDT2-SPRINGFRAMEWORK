@@ -97,6 +97,8 @@ public class BookController {
 		
 		UserMemberVo loginedUserMemberVo = (UserMemberVo) session.getAttribute("loginedUserMemberVo");
 		
+		System.out.println("loginedUserMemberVo:"+loginedUserMemberVo);
+		
 		List<RentalBookVo> rentalBookVos = bookService.enterBookshelf(loginedUserMemberVo.getU_m_no());
 		
 		model.addAttribute("rentalBookVos", rentalBookVos);
@@ -122,7 +124,8 @@ public class BookController {
 		model.addAttribute("rentalBookVos", rentalBookVos);
 		
 		return nextPage;
-		
 	}
+	
+	
 	
 }

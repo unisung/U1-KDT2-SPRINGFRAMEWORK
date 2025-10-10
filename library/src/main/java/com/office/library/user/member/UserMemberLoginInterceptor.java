@@ -17,7 +17,7 @@ public class UserMemberLoginInterceptor extends HandlerInterceptorAdapter {
 			if(object !=null)
 				return true;
 		}
-		response.sendRedirect(request.getContextPath()+"/user/member/lgoinForm");
+		response.sendRedirect(request.getContextPath()+"/user/member/loginForm");
 		return false;
 	}
 }
