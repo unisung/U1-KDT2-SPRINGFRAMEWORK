@@ -71,7 +71,8 @@ public class BookController {
 		
 		UserMemberVo loginedUserMemberVo = 
 				(UserMemberVo) session.getAttribute("loginedUserMemberVo");
-
+		
+//  UserMemberLogiInterceptor에서 처리
 //		if (loginedUserMemberVo == null)
 //			return "redirect:/user/member/loginForm";
 		
