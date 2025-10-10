@@ -267,12 +267,8 @@ public class BookDao {
 			
 		} catch (Exception e) {
 			e.printStackTrace();
-			
 		}
-		
 		return rentalBookVos;
-		
 	}
-	
-	
+
 }
